@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { getStats } from "./api.stats";
 
 export const Route = createFileRoute("/stats")({
@@ -19,6 +19,87 @@ interface DownloadStats {
     userAgent: string;
   }[];
   dailyStats: { date: string; downloads: number }[];
+}
+
+function ChartTooltip({ day, x, y, visible }: { day: { date: string; downloads: number }; x: number; y: number; visible: boolean }) {
+  if (!visible) return null;
+  return (
+    <div
+      className="absolute z-50 bg-gray-900 text-white text-xs rounded-lg px-3 py-2 pointer-events-none shadow-lg"
+      style={{ left: x, top: y - 48, transform: 'translateX(-50%)' }}
+    >
+      <div className="font-semibold">{day.downloads} download{day.downloads !== 1 ? 's' : ''}</div>
+      <div className="text-gray-400">{new Date(day.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</div>
+      <div className="absolute left-1/2 -translate-x-1/2 -bottom-1 w-2 h-2 bg-gray-900 rotate-45" />
+    </div>
+  );
+}
+
+function DailyChart({ dailyStats }: { dailyStats: { date: string; downloads: number }[] }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [tooltip, setTooltip] = useState<{ day: { date: string; downloads: number }; x: number; y: number; visible: boolean }>({
+    day: { date: '', downloads: 0 }, x: 0, y: 0, visible: false
+  });
+
+  const data = dailyStats.slice(-30);
+  const max = Math.max(...data.map(d => d.downloads), 1);
+
+  const handleBarHover = (day: { date: string; downloads: number }, e: React.MouseEvent) => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    setTooltip({ day, x, y, visible: true });
+  };
+
+  return (
+    <div ref={containerRef} className="relative">
+      {/* Y-axis labels */}
+      <div className="flex">
+        <div className="flex flex-col justify-between pr-3 text-xs text-gray-400 w-8 shrink-0" style={{ height: 200 }}>
+          <span>{max}</span>
+          <span>{Math.round(max / 2)}</span>
+          <span>0</span>
+        </div>
+        {/* Bars */}
+        <div className="flex-1 flex items-end gap-[3px]" style={{ height: 200 }}>
+          {data.map((day) => {
+            const height = Math.max(2, (day.downloads / max) * 192);
+            return (
+              <div
+                key={day.date}
+                className="flex-1 flex flex-col items-center justify-end h-full"
+              >
+                <div
+                  className="w-full bg-blue-500 rounded-t hover:bg-blue-400 transition-colors cursor-pointer min-w-[6px]"
+                  style={{ height }}
+                  onMouseEnter={(e) => handleBarHover(day, e)}
+                  onMouseMove={(e) => handleBarHover(day, e)}
+                  onMouseLeave={() => setTooltip(prev => ({ ...prev, visible: false }))}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      {/* X-axis labels - show every few dates to avoid crowding */}
+      <div className="flex ml-8">
+        {data.map((day, i) => {
+          const showLabel = i === 0 || i === data.length - 1 || i % Math.ceil(data.length / 6) === 0;
+          return (
+            <div key={day.date} className="flex-1 text-center">
+              {showLabel && (
+                <span className="text-[10px] text-gray-400 mt-1 block">
+                  {new Date(day.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <ChartTooltip {...tooltip} />
+    </div>
+  );
 }
 
 function Stats() {
@@ -61,9 +142,9 @@ function Stats() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <div className="text-red-500 text-xl mb-4">⚠️ Error</div>
+          <div className="text-red-500 text-xl mb-4">Error</div>
           <p className="text-gray-600">{error}</p>
-          <button 
+          <button
             onClick={fetchStats}
             className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
           >
@@ -130,7 +211,7 @@ function Stats() {
             </div>
           </div>
 
-          {/* Conversion Rate */}
+          {/* Countries */}
           <div className="bg-white rounded-lg p-6 shadow-sm">
             <div className="flex items-center">
               <div className="p-2 bg-orange-100 rounded-lg">
@@ -152,18 +233,18 @@ function Stats() {
           <div className="bg-white rounded-lg p-6 shadow-sm">
             <h3 className="text-lg font-medium text-gray-900 mb-4">Top Countries</h3>
             <div className="space-y-3">
-              {stats?.topCountries?.slice(0, 10).map((country, index) => (
+              {stats?.topCountries?.slice(0, 10).map((country) => (
                 <div key={country.country} className="flex items-center justify-between">
                   <div className="flex items-center">
                     <span className="text-2xl mr-3">
-                      {country.country === 'US' ? '🇺🇸' : 
-                       country.country === 'GB' ? '🇬🇧' : 
-                       country.country === 'DE' ? '🇩🇪' : 
-                       country.country === 'FR' ? '🇫🇷' : 
-                       country.country === 'CA' ? '🇨🇦' : 
-                       country.country === 'AU' ? '🇦🇺' : 
-                       country.country === 'JP' ? '🇯🇵' : 
-                       '🌍'}
+                      {country.country === 'US' ? '\u{1F1FA}\u{1F1F8}' :
+                       country.country === 'GB' ? '\u{1F1EC}\u{1F1E7}' :
+                       country.country === 'DE' ? '\u{1F1E9}\u{1F1EA}' :
+                       country.country === 'FR' ? '\u{1F1EB}\u{1F1F7}' :
+                       country.country === 'CA' ? '\u{1F1E8}\u{1F1E6}' :
+                       country.country === 'AU' ? '\u{1F1E6}\u{1F1FA}' :
+                       country.country === 'JP' ? '\u{1F1EF}\u{1F1F5}' :
+                       '\u{1F30D}'}
                     </span>
                     <span className="font-medium">{country.country || 'Unknown'}</span>
                   </div>
@@ -175,15 +256,15 @@ function Stats() {
             </div>
           </div>
 
-          {/* Recent Downloads */}
-          <div className="bg-white rounded-lg p-6 shadow-sm">
+          {/* Recent Downloads - matches Top Countries height */}
+          <div className="bg-white rounded-lg p-6 shadow-sm flex flex-col">
             <h3 className="text-lg font-medium text-gray-900 mb-4">Recent Downloads</h3>
-            <div className="space-y-3 max-h-64 overflow-y-auto">
+            <div className="space-y-3 flex-1 overflow-y-auto">
               {stats?.recentDownloads?.slice(0, 10).map((download, index) => (
                 <div key={index} className="flex items-center justify-between text-sm">
                   <div>
                     <div className="font-medium text-gray-900">
-                      {download.country} {download.city && `• ${download.city}`}
+                      {download.country} {download.city && `\u2022 ${download.city}`}
                     </div>
                     <div className="text-gray-500 text-xs">
                       {new Date(download.timestamp * 1000).toLocaleString()}
@@ -201,32 +282,19 @@ function Stats() {
         </div>
 
         {/* Daily Chart */}
-        <div className="mt-8 bg-white rounded-lg p-6 shadow-sm">
-          <h3 className="text-lg font-medium text-gray-900 mb-4">Daily Downloads (Last 30 Days)</h3>
-          <div className="h-64 flex items-end space-x-2">
-            {stats?.dailyStats?.slice(-30).map((day, index) => (
-              <div key={day.date} className="flex-1 flex flex-col items-center">
-                <div 
-                  className="bg-blue-500 rounded-t w-full min-h-1"
-                  style={{ 
-                    height: `${Math.max(4, (day.downloads / Math.max(...(stats.dailyStats?.map(d => d.downloads) || [1]))) * 200)}px` 
-                  }}
-                  title={`${day.date}: ${day.downloads} downloads`}
-                ></div>
-                <div className="text-xs text-gray-500 mt-1 transform -rotate-45 origin-left">
-                  {new Date(day.date).toLocaleDateString()}
-                </div>
-              </div>
-            )) || (
-              <p className="text-gray-500 text-center w-full py-8">No daily data available</p>
-            )}
-          </div>
+        <div className="mt-8 bg-white rounded-lg p-6 shadow-sm overflow-hidden">
+          <h3 className="text-lg font-medium text-gray-900 mb-6">Daily Downloads (Last 30 Days)</h3>
+          {stats?.dailyStats && stats.dailyStats.length > 0 ? (
+            <DailyChart dailyStats={stats.dailyStats} />
+          ) : (
+            <p className="text-gray-500 text-center py-8">No daily data available</p>
+          )}
         </div>
 
         {/* Footer */}
         <div className="mt-8 text-center text-gray-500 text-sm">
           <p>Statistics are collected anonymously. IP addresses are hashed for privacy.</p>
-          <button 
+          <button
             onClick={fetchStats}
             className="mt-2 px-4 py-2 text-blue-600 hover:text-blue-800"
           >
@@ -236,4 +304,4 @@ function Stats() {
       </div>
     </div>
   );
-} 
+}
