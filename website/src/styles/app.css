@@ -1,82 +1,126 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+
+  --color-night: #13214a;
+  --color-night-deep: #0a1430;
+  --color-sky: #cfe3f7;
+  --color-sun: #f5b83d;
+  --color-ink: #1b2235;
+  --color-paper: #f7f8fb;
+  --color-slate: #5b6478;
+}
 
 @layer base {
   html {
     color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  * {
-    @apply border-gray-200;
-  }
-
-  html,
   body {
-    @apply text-gray-900 bg-white;
+    @apply bg-paper font-sans text-ink;
   }
 
-  .using-mouse * {
-    outline: none !important;
+  :focus-visible {
+    outline: 2px solid #0a64d8;
+    outline-offset: 2px;
   }
 
-  /* Hide default summary marker */
   details summary::-webkit-details-marker {
     display: none;
   }
 }
 
-/* Moon/Sun animation */
-@keyframes moonAnimation {
-  0% {
-    opacity: 0;
-    transform: scale(0.3) rotate(-180deg);
+@layer components {
+  .btn-sun {
+    @apply inline-flex items-center gap-2 rounded-full bg-sun px-6 py-3.5 text-base font-semibold text-ink transition-[background-color,transform] duration-150 hover:bg-[#ffc95c] active:scale-[0.98] motion-reduce:transition-none;
   }
-  10% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-  40% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-  50% {
-    opacity: 0;
-    transform: scale(0.3) rotate(180deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.3) rotate(180deg);
-  }
-}
 
-@keyframes sunAnimation {
-  0% {
-    opacity: 0;
-    transform: scale(0.3) rotate(-180deg);
+  /* Hero: a Mac screen that's either asleep (night) or awake (day). */
+  .screen {
+    --fg: #eef2ff;
+    --fg-muted: #b3bddc;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: var(--color-night-deep);
+    box-shadow:
+      0 0 0 1px rgb(10 20 48 / 0.08),
+      0 30px 80px -30px rgb(10 20 48 / 0.55);
   }
-  50% {
-    opacity: 0;
-    transform: scale(0.3) rotate(-180deg);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-  90% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.3) rotate(180deg);
-  }
-}
 
-.moon-animation {
-  animation: moonAnimation 4s infinite ease-in-out;
-}
+  .screen[data-awake="true"] {
+    --fg: var(--color-ink);
+    --fg-muted: #45506a;
+  }
 
-.sun-animation {
-  animation: sunAnimation 4s infinite ease-in-out;
+  .screen-sky {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transition: opacity 1.2s ease;
+  }
+
+  .screen-sky-night {
+    background:
+      radial-gradient(60% 50% at 85% 0%, rgb(111 130 224 / 0.28), transparent 70%),
+      linear-gradient(180deg, #0a1430 0%, #13214a 60%, #22336b 100%);
+  }
+
+  .screen-sky-day {
+    opacity: 0;
+    background:
+      radial-gradient(45% 55% at 88% 0%, rgb(255 214 120 / 0.85), transparent 70%),
+      linear-gradient(180deg, #9cc7f0 0%, #cfe3f7 55%, #eef5fc 100%);
+  }
+
+  .screen[data-awake="true"] .screen-sky-day {
+    opacity: 1;
+  }
+
+  .screen-star {
+    position: absolute;
+    border-radius: 9999px;
+    background: #fff;
+    opacity: 0.75;
+    transition: opacity 0.8s ease;
+  }
+
+  .screen[data-awake="true"] .screen-star {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .screen-sky,
+    .screen-star {
+      transition: none;
+    }
+  }
+
+  /* Long-form text on the privacy and terms pages. */
+  .prose-doc {
+    @apply leading-relaxed text-[#3a4258];
+  }
+  .prose-doc h2 {
+    @apply mt-12 mb-3 font-display text-2xl font-bold tracking-[-0.015em] text-ink;
+  }
+  .prose-doc p + p,
+  .prose-doc p + ul,
+  .prose-doc ul + p {
+    @apply mt-4;
+  }
+  .prose-doc ul {
+    @apply list-disc space-y-1.5 pl-5 marker:text-slate/60;
+  }
+  .prose-doc a {
+    @apply text-ink underline underline-offset-4;
+  }
+  .prose-doc strong {
+    @apply font-semibold text-ink;
+  }
 }

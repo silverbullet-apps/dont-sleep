@@ -1,25 +1,25 @@
-import { Link } from '@tanstack/react-router'
+import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { MoonIcon } from "./Icons";
+import { SiteFooter, SiteHeader } from "./SiteChrome";
 
-export function NotFound({ children }: { children?: any }) {
+export function NotFound({ children }: { children?: ReactNode }) {
   return (
-    <div className="space-y-2 p-2">
-      <div className="text-gray-600 dark:text-gray-400">
-        {children || <p>The page you are looking for does not exist.</p>}
-      </div>
-      <p className="flex items-center gap-2 flex-wrap">
-        <button
-          onClick={() => window.history.back()}
-          className="bg-emerald-500 text-white px-2 py-1 rounded uppercase font-black text-sm"
-        >
-          Go back
-        </button>
-        <Link
-          to="/"
-          className="bg-cyan-600 text-white px-2 py-1 rounded uppercase font-black text-sm"
-        >
-          Start Over
+    <>
+      <SiteHeader />
+      <main className="mx-auto max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24">
+        <MoonIcon className="size-10 text-night" />
+        <h1 className="mt-6 font-display text-5xl font-extrabold tracking-[-0.03em] text-ink sm:text-6xl">
+          This page is fast asleep.
+        </h1>
+        <div className="mt-4 max-w-[34rem] text-lg text-slate">
+          {children || <p>There’s nothing at this address. It may have moved, or the link has a typo.</p>}
+        </div>
+        <Link to="/" className="mt-8 inline-block rounded-full bg-ink px-5 py-2.5 font-semibold text-white hover:bg-night">
+          Go to the home page
         </Link>
-      </p>
-    </div>
-  )
+      </main>
+      <SiteFooter />
+    </>
+  );
 }

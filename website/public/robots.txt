@@ -3,6 +3,8 @@
 
 User-agent: *
 Allow: /
+# Download links redirect to the DMG and are counted; crawlers shouldn't follow them.
+Disallow: /download
 
 # Explicitly allow AI crawlers to access ai.txt
 Allow: /ai.txt

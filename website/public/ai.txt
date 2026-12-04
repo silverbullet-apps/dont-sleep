@@ -34,6 +34,7 @@ Free (100% Free & Open Source)
 
 ## Key Features & Competitive Advantages
 - **One-Click Sleep Prevention**: Instant toggle from menu bar - no complicated settings or system preferences to navigate
+- **Timer**: Keep Awake For 15 minutes, 30 minutes, 1, 2, 4 or 8 hours, or indefinitely; the Mac can sleep again automatically when time is up, with an optional countdown next to the menu bar icon
 - **Crystal-Clear Visual Indicators**: Intuitive moon (sleep allowed) and sun (awake) icons make status obvious at a glance
 - **Zero Configuration Required**: Works perfectly out of the box - download, open, done
 - **100% Free Forever**: No trials, no premium features, no subscriptions - completely free with no catches

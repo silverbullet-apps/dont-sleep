@@ -1,53 +1,46 @@
-import {
-  ErrorComponent,
-  Link,
-  rootRouteId,
-  useMatch,
-  useRouter,
-} from '@tanstack/react-router'
-import type { ErrorComponentProps } from '@tanstack/react-router'
+import { ErrorComponent, Link, rootRouteId, useMatch, useRouter } from "@tanstack/react-router";
+import type { ErrorComponentProps } from "@tanstack/react-router";
 
 export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
-  const router = useRouter()
+  const router = useRouter();
   const isRoot = useMatch({
     strict: false,
     select: (state) => state.id === rootRouteId,
-  })
+  });
 
-  console.error('DefaultCatchBoundary Error:', error)
+  console.error("DefaultCatchBoundary Error:", error);
 
   return (
-    <div className="min-w-0 flex-1 p-4 flex flex-col items-center justify-center gap-6">
-      <ErrorComponent error={error} />
-      <div className="flex gap-2 items-center flex-wrap">
+    <main className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+      <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-ink">Something went wrong</h1>
+      <div className="mt-6 text-slate">
+        <ErrorComponent error={error} />
+      </div>
+      <div className="mt-8 flex flex-wrap gap-3">
         <button
-          onClick={() => {
-            router.invalidate()
-          }}
-          className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded text-white uppercase font-extrabold`}
+          type="button"
+          onClick={() => router.invalidate()}
+          className="rounded-full bg-ink px-5 py-2.5 font-semibold text-white hover:bg-night"
         >
-          Try Again
+          Try again
         </button>
         {isRoot ? (
-          <Link
-            to="/"
-            className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded text-white uppercase font-extrabold`}
-          >
+          <Link to="/" className="rounded-full px-5 py-2.5 font-semibold text-ink ring-1 ring-ink/15 hover:ring-ink/40">
             Home
           </Link>
         ) : (
           <Link
             to="/"
-            className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded text-white uppercase font-extrabold`}
+            className="rounded-full px-5 py-2.5 font-semibold text-ink ring-1 ring-ink/15 hover:ring-ink/40"
             onClick={(e) => {
-              e.preventDefault()
-              window.history.back()
+              e.preventDefault();
+              window.history.back();
             }}
           >
-            Go Back
+            Go back
           </Link>
         )}
       </div>
-    </div>
-  )
+    </main>
+  );
 }

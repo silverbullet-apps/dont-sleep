@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dontsleep-client",
+  "main": "@tanstack/react-start/server-entry",
+  "compatibility_date": "2025-06-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  // D1 database for download tracking
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dontsleep-analytics",
+      "database_id": "3e7a33fb-ca7c-48bb-b207-538e0da9af88"
+    }
+  ],
+  "env": {
+    // Production environment. With the Cloudflare Vite plugin the environment is
+    // selected at build time: `CLOUDFLARE_ENV=production vite build` (see `npm run deploy`).
+    "production": {
+      "name": "dontsleep-client",
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "dontsleep-analytics",
+          "database_id": "3e7a33fb-ca7c-48bb-b207-538e0da9af88"
+        }
+      ]
+    }
+  }
+}

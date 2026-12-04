@@ -1,187 +1,74 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { DocumentPage } from "~/components/SiteChrome";
+import { seo } from "~/utils/seo";
+import { GITHUB_URL } from "~/utils/site";
 
 export const Route = createFileRoute("/privacy")({
+  head: () => ({
+    meta: seo({
+      title: "Privacy policy — DontSleep",
+      description: "The DontSleep app collects no data. The website counts downloads anonymously.",
+      path: "/privacy",
+    }),
+  }),
   component: Privacy,
 });
 
 function Privacy() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <Link
-            to="/"
-            className="inline-block mb-8 text-blue-600 hover:text-blue-700 font-medium"
-          >
-            ← Back to Home
-          </Link>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Privacy Policy
-          </h1>
-          <p className="text-gray-600">
-            Last updated: November 10, 2025
-          </p>
-        </div>
+    <DocumentPage title="Privacy policy" updated="December 4, 2026">
+      <p>
+        <strong>In short:</strong> the DontSleep app collects nothing and never connects to the internet.
+        This website keeps an anonymous count of downloads, described below.
+      </p>
 
-        {/* Content */}
-        <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12 space-y-8">
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Your Privacy Matters
-            </h2>
-            <p className="text-gray-700 leading-relaxed">
-              DontSleep is committed to protecting your privacy. This Privacy Policy explains
-              how we handle information when you use our macOS application.
-            </p>
-          </section>
+      <h2>The app</h2>
+      <p>
+        DontSleep runs entirely on your Mac. It uses macOS power management to keep your Mac and display
+        awake, and stores its settings (such as launch at login and the menu bar countdown) locally in your
+        user preferences.
+      </p>
+      <ul>
+        <li>No personal information is collected.</li>
+        <li>No analytics, crash reporting or usage tracking.</li>
+        <li>No account and no advertising.</li>
+        <li>No network connections: the app runs in the macOS sandbox without network access.</li>
+      </ul>
+      <p>
+        Links in the app’s Settings window, such as this website and GitHub, open in your web browser.
+      </p>
 
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Information We Don't Collect
-            </h2>
-            <p className="text-gray-700 leading-relaxed mb-4">
-              DontSleep is a privacy-first application. We want to be clear about what we
-              <strong> don't</strong> do:
-            </p>
-            <ul className="list-disc list-inside space-y-2 text-gray-700 ml-4">
-              <li>We do not collect any personal information</li>
-              <li>We do not track your usage of the application</li>
-              <li>We do not store any data about you or your computer</li>
-              <li>We do not use analytics or tracking tools</li>
-              <li>We do not share any information with third parties</li>
-              <li>We do not display advertisements</li>
-            </ul>
-          </section>
+      <h2>This website</h2>
+      <p>
+        When you choose Download, the site records the download so we can see how many people use
+        DontSleep. Each record contains:
+      </p>
+      <ul>
+        <li>the date and time;</li>
+        <li>the country and city of your connection, as estimated by our host, Cloudflare;</li>
+        <li>your browser’s user agent string and the page you came from;</li>
+        <li>a one-way hash of your IP address, used only to count unique downloads. The IP address itself is not stored.</li>
+      </ul>
+      <p>
+        The site sets no cookies and loads no third-party scripts, fonts or trackers. The public{" "}
+        <a href="/stats">download stats</a> page shows totals, countries and dates only. The website is hosted
+        on Cloudflare, which processes requests under its own privacy policy.
+      </p>
 
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              How DontSleep Works
-            </h2>
-            <p className="text-gray-700 leading-relaxed mb-4">
-              DontSleep operates entirely on your local machine:
-            </p>
-            <ul className="list-disc list-inside space-y-2 text-gray-700 ml-4">
-              <li>
-                The app uses macOS system APIs to prevent your Mac from sleeping
-              </li>
-              <li>
-                All settings and preferences are stored locally on your device
-              </li>
-              <li>
-                No data is transmitted over the internet
-              </li>
-              <li>
-                The app functions completely offline
-              </li>
-            </ul>
-          </section>
+      <h2>Open source</h2>
+      <p>
+        You can check all of this yourself: the source code of the app and this website is on{" "}
+        <a href={GITHUB_URL}>GitHub</a>.
+      </p>
 
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Website Analytics
-            </h2>
-            <p className="text-gray-700 leading-relaxed">
-              Our website (dontsleep.app) may collect basic anonymous analytics to understand
-              how visitors use the site. This data is aggregated and anonymous, and does not
-              identify individual users. The DontSleep application itself does not participate
-              in any analytics or tracking.
-            </p>
-          </section>
+      <h2>Changes</h2>
+      <p>If this policy changes, the new version will be posted here with a new date.</p>
 
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Open Source
-            </h2>
-            <p className="text-gray-700 leading-relaxed">
-              DontSleep is open source software. You can review the complete source code on
-              GitHub to verify our privacy claims. Transparency is important to us, and we
-              encourage you to examine how the application works.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Third-Party Services
-            </h2>
-            <p className="text-gray-700 leading-relaxed">
-              DontSleep does not integrate with or use any third-party services that would
-              have access to your data. The application is completely self-contained and
-              independent.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Changes to This Policy
-            </h2>
-            <p className="text-gray-700 leading-relaxed">
-              We may update this Privacy Policy from time to time. Any changes will be posted
-              on this page with an updated revision date. Since DontSleep doesn't collect any
-              data, changes to this policy will generally be minimal and related to clarity
-              or legal requirements.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Contact Us
-            </h2>
-            <p className="text-gray-700 leading-relaxed">
-              If you have any questions about this Privacy Policy, please open an issue on
-              our GitHub repository or contact us through our website.
-            </p>
-          </section>
-
-          <div className="bg-blue-50 rounded-lg p-6 border border-blue-100">
-            <h3 className="text-lg font-semibold text-blue-900 mb-2">
-              Summary
-            </h3>
-            <p className="text-blue-800">
-              DontSleep is designed with privacy as a core principle. We don't collect, store,
-              or transmit any of your data. The app works entirely on your local machine and
-              never connects to the internet.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Footer */}
-      <div className="bg-gray-900 text-white py-12 mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-gray-400 mb-4">
-            © 2025 DontSleep. Made with ❤️ for Mac users.
-          </p>
-          <div className="flex justify-center space-x-6 text-sm">
-            <Link
-              to="/"
-              className="text-gray-400 hover:text-white transition-colors duration-200"
-            >
-              Home
-            </Link>
-            <Link
-              to="/privacy"
-              className="text-gray-400 hover:text-white transition-colors duration-200"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              to="/terms"
-              className="text-gray-400 hover:text-white transition-colors duration-200"
-            >
-              Terms of Use
-            </Link>
-            <a
-              href="https://github.com/silverbullet-apps/dont-sleep"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white transition-colors duration-200"
-            >
-              GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+      <h2>Contact</h2>
+      <p>
+        Questions about privacy? Open an issue on <a href={`${GITHUB_URL}/issues`}>GitHub</a> or get in touch
+        through <a href="https://denpo.dev">denpo.dev</a>.
+      </p>
+    </DocumentPage>
   );
 }
