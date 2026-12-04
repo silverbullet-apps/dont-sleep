@@ -1,113 +1,91 @@
 # DontSleep
 
-A simple and lightweight menu bar app for macOS that prevents your Mac from going to sleep or turning off the display when you need it to stay awake.
+A small macOS menu bar app that keeps your Mac awake: indefinitely, or for a set time.
+Free, open source, and fully offline.
 
-## Features
+**[Download from dontsleep.app](https://dontsleep.app)** · [All releases](https://github.com/silverbullet-apps/dont-sleep/releases) · [Changelog](CHANGELOG.md)
 
-- **Sleep Prevention**: Toggle sleep prevention on/off with a single click
-- **Timer**: Keep Awake For 15 min – 8 hours (or indefinitely); sleep is allowed again automatically, with an optional countdown in the menu bar
-- **Display Sleep Prevention**: Keeps your display from turning off
-- **Visual Status**: Menu bar icon changes to indicate current state
-  - 🌙 Moon icon: Sleep prevention is OFF
-  - ☀️ Sun icon: Sleep prevention is ON
-- **Settings Window**: Configure app preferences
-  - Launch at login (via `SMAppService`)
-  - Keep Mac awake on launch
-  - Show time left in the menu bar
-  - App information and description
-- **Lightweight**: Pure menu bar app with no dock icon
-- **Keyboard Shortcuts**: 
-  - Settings: `Cmd+,`
-  - Quit: `Cmd+Q`
+## What it does
 
-## Perfect For
+- **One switch.** A moon in the menu bar means your Mac sleeps normally; a sun means it stays awake.
+- **Timers.** Keep Awake For 15 or 30 minutes, or 1, 2, 4 or 8 hours. When time is up, your Mac sleeps on its usual schedule again. A countdown shows next to the icon (you can hide it).
+- **Display on or off.** Keep the screen on, or let it sleep while the Mac keeps working on downloads, builds or renders.
+- **Low battery stop.** Optionally turn off when the battery drops below 10, 20, 30 or 50 percent, so a forgotten session never drains it flat.
+- **One-click mode.** Optionally click the icon to turn DontSleep on or off; right-click opens the menu.
+- **Shortcuts and links.** Control it from the Shortcuts app, a keyboard shortcut, or a script (see below).
+- **Launch at login**, and an option to start with sleep prevention already on.
 
-- **Watching videos or presentations** - Keep your screen active during long content
-- **Long downloads or file transfers** - Prevent sleep during important processes
-- **Monitoring processes** - Keep your Mac awake while monitoring systems
-- **Keeping your screen active during work** - Prevent interruptions during focused tasks
+DontSleep uses the same IOKit power assertions as `caffeinate`, so macOS shows it in Activity Monitor › Energy and in `pmset -g assertions`. It doesn't change any system settings, and nothing it does survives quitting the app.
 
-## Installation
+## Automation
 
-1. Download the latest release from the [Releases](https://github.com/your-username/DontSleep/releases) page
-2. Open the `.dmg` file and drag `DontSleep.app` to your Applications folder
-3. Launch DontSleep from Applications
-4. The app will appear in your menu bar
+### Shortcuts
 
-## 🔐 macOS Security Warning
+DontSleep adds four actions to the Shortcuts app:
 
-When you first run DontSleep, macOS might show a security warning saying the app cannot be verified. This is normal for apps not distributed through the Mac App Store.
+| Action | What it does |
+| --- | --- |
+| Keep Mac Awake | Turns DontSleep on. Set Minutes for a timer, or leave it empty to stay on until you turn it off. |
+| Let Mac Sleep | Turns DontSleep off. |
+| Turn DontSleep On or Off | Switches it and returns whether it's now on. |
+| Is DontSleep On | Returns `true` while your Mac is being kept awake. |
 
-**To open DontSleep safely:**
-1. **Right-click** on the DontSleep app
-2. Select **"Open"** from the context menu
-3. Click **"Open"** in the security dialog
+To give DontSleep a keyboard shortcut, put one of these actions in a shortcut, then open the shortcut's details and choose Add Keyboard Shortcut.
 
-The app is completely safe - all source code is available for review on GitHub! For more details, see [SECURITY_GUIDE.md](SECURITY_GUIDE.md).
+### Links
 
-## Usage
+Open these from a script, a terminal or another app:
 
-### Basic Usage
-1. Click the DontSleep icon in your menu bar
-2. Select "Prevent Sleep" to enable sleep prevention
-3. The icon will change from 🌙 to ☀️ to indicate sleep prevention is active
-4. Click "Allow Sleep" to disable sleep prevention
+```sh
+open "dontsleep://on"              # stay awake until turned off
+open "dontsleep://on?minutes=45"   # stay awake for 45 minutes
+open "dontsleep://on?hours=2"      # stay awake for 2 hours
+open "dontsleep://off"             # let the Mac sleep again
+open "dontsleep://toggle"
+```
 
-### Settings
-1. Click the DontSleep icon in your menu bar
-2. Select "Settings..." or use `Cmd+,`
-3. Configure your preferences:
-   - **Launch at startup**: Automatically start DontSleep when you log in
-   - View app information and version
+A link that starts DontSleep decides its state on launch, ahead of the “Keep Mac awake when DontSleep starts” setting.
 
 ## Requirements
 
-- macOS 13.0 or later
-- Apple Silicon (M1/M2/M3) or Intel Mac
-
-## Technical Details
-
-DontSleep uses macOS system APIs to prevent sleep:
-- `kIOPMAssertionTypeNoIdleSleep` - Prevents system sleep
-- `kIOPMAssertionTypeNoDisplaySleep` - Prevents display sleep
-- Uses modern `SMAppService` API for launch at startup functionality (with fallback for older macOS versions)
+macOS 13 Ventura or later, on Apple silicon or Intel.
 
 ## Privacy
 
-DontSleep is a local-only app that doesn't collect, store, or transmit any personal data. It only uses system APIs to manage sleep prevention states.
+The app makes no network requests and collects nothing. The website counts downloads without cookies; see [dontsleep.app/privacy](https://dontsleep.app/privacy). Download totals are public at [dontsleep.app/stats](https://dontsleep.app/stats).
 
-## Building from Source
+## Building from source
 
-### Prerequisites
-- Xcode 15.0 or later
-- macOS 13.0 or later
+1. Install Xcode 16 or later.
+2. Open `DontSleep.xcodeproj` and run the DontSleep scheme.
 
-### Build Instructions
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/DontSleep.git
-   cd DontSleep
-   ```
+Without the project's Apple team, sign locally instead:
 
-2. Open the project in Xcode:
-   ```bash
-   open DontSleep.xcodeproj
-   ```
+```sh
+xcodebuild -project DontSleep.xcodeproj -scheme DontSleep -configuration Debug \
+  CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= build
+```
 
-3. Build and run the project (`Cmd+R`)
+### Project layout
+
+| Path | Contents |
+| --- | --- |
+| `DontSleep/SleepPreventer.swift` | Power assertions and the timer |
+| `DontSleep/AppDelegate.swift` | Menu bar icon, menu and Settings window |
+| `DontSleep/SettingsView.swift` | Settings (SwiftUI) |
+| `DontSleep/Battery.swift` | Battery level and the low battery stop |
+| `DontSleep/Automation.swift` | `dontsleep://` links and Shortcuts actions |
+| `website/` | dontsleep.app (TanStack Start on Cloudflare Workers) |
+| `scripts/release.sh` | Signed, notarized release build |
+
+## Releasing
+
+1. Set `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in the Xcode project and date the release in `CHANGELOG.md`.
+2. Once per machine, save notarization credentials: `xcrun notarytool store-credentials dontsleep-notary`.
+3. Run `scripts/release.sh`. It archives, signs with Developer ID, notarizes and staples the app and the disk image, and writes `build/release/<version>/DontSleep-Installer.dmg`.
+4. Publish it: `gh release create <version> build/release/<version>/DontSleep-Installer.dmg`. Keep the asset name: dontsleep.app/download points to `DontSleep-Installer.dmg` on the latest release.
+5. Deploy the website (`cd website && npm run deploy`), which also publishes the changelog.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## Support
-
-If you encounter any issues or have feature requests, please create an issue on the [GitHub Issues](https://github.com/your-username/DontSleep/issues) page.
-
----
-
-**Version 1.0** - Built with Swift and SwiftUI for macOS 
+[MIT](LICENSE) © Denis Povarov
