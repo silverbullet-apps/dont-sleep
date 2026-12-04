@@ -2,7 +2,7 @@
 
 What changed in each release of DontSleep. The newest release is at the top.
 
-## 1.1.0 — Unreleased
+## 1.1.0 — 2026-12-04
 
 Timers, plus new ways to control DontSleep: one click, Shortcuts, links and a low battery stop.
 
