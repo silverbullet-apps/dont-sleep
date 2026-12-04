@@ -7,6 +7,8 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   server: {
     port: 3000,
+    // The changelog page imports ../CHANGELOG.md from the repository root.
+    fs: { allow: [".."] },
   },
   resolve: {
     tsconfigPaths: true,

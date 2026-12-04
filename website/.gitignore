@@ -25,3 +25,6 @@ dist
 # Build output of the old Nitro-based TanStack Start setup
 .output
 .nitro
+
+# Local exports of the production D1 database (contain IP hashes)
+backups/

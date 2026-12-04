@@ -15,7 +15,7 @@ export const Route = createFileRoute("/terms")({
 
 function Terms() {
   return (
-    <DocumentPage title="Terms of use" updated="November 10, 2025">
+    <DocumentPage title="Terms of use" updated="December 4, 2026">
       <p>
         <strong>In short:</strong> DontSleep is free software you can use however you like, but we can’t be
         held responsible if something goes wrong. We’ve done our best to make it safe and reliable, but as
@@ -26,13 +26,12 @@ function Terms() {
       <p>By downloading, installing, or using DontSleep, you agree to be bound by these Terms of Use. If you do not agree to these terms, please do not use the application.</p>
 
       <h2>License</h2>
-      <p>DontSleep is free and open source software. You are granted the following rights:</p>
+      <p>DontSleep is free and open source software, released under the <a href="https://github.com/silverbullet-apps/dont-sleep/blob/main/LICENSE">MIT License</a>. Among other things, you may:</p>
       <ul>
         <li>Use the application for any lawful purpose</li>
-        <li>Install the application on multiple devices you own</li>
-        <li>View and study the source code</li>
-        <li>Modify the source code for personal use</li>
-        <li>Distribute modifications under the same open source license</li>
+        <li>Install the application on as many devices as you like</li>
+        <li>View, study and modify the source code</li>
+        <li>Distribute the application or your modifications, as long as the license notice is kept</li>
       </ul>
 
       <h2>Acceptable Use</h2>
@@ -69,7 +68,7 @@ function Terms() {
       <p>We may update DontSleep from time to time to add features, fix bugs, or improve performance. Updates are provided at our discretion and without obligation. We reserve the right to modify or discontinue the application at any time without notice.</p>
 
       <h2>Open Source</h2>
-      <p>DontSleep is licensed under an open source license. The specific terms of that license are available in the application's GitHub repository. In the event of any conflict between these Terms of Use and the open source license, the open source license shall prevail with respect to the source code.</p>
+      <p>DontSleep is licensed under the MIT License, available in the application's GitHub repository. In the event of any conflict between these Terms of Use and the open source license, the open source license shall prevail with respect to the source code.</p>
 
       <h2>Indemnification</h2>
       <p>You agree to indemnify and hold harmless the developers and contributors of DontSleep from any claims, damages, losses, liabilities, and expenses (including legal fees) arising from your use of the application or violation of these terms.</p>

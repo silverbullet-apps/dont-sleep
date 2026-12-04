@@ -3,10 +3,24 @@ import type { ReactNode } from "react";
 import { DOWNLOAD_PATH, GITHUB_URL } from "~/utils/site";
 import { GitHubIcon, LogoMark } from "./Icons";
 
-/** A plain link, not a router Link: /download is a server route that redirects to the DMG. */
+/**
+ * A plain link, not a router Link: /download is a server route that counts the download and
+ * redirects to the DMG. On click it passes along the site the visitor arrived from, since the
+ * request's own Referer is this page.
+ */
 export function DownloadLink({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <a href={DOWNLOAD_PATH} rel="nofollow" className={className}>
+    <a
+      href={DOWNLOAD_PATH}
+      rel="nofollow"
+      className={className}
+      onClick={(event) => {
+        const from = document.referrer;
+        if (from && !from.startsWith(window.location.origin)) {
+          event.currentTarget.href = `${DOWNLOAD_PATH}?from=${encodeURIComponent(from)}`;
+        }
+      }}
+    >
       {children}
     </a>
   );
@@ -20,8 +34,11 @@ export function SiteHeader() {
         DontSleep
       </Link>
       <nav aria-label="Main" className="flex items-center gap-1 text-sm font-medium">
-        <Link to="/" hash="faq" className="hidden rounded-md px-3 py-2 text-slate hover:text-ink sm:block">
-          FAQ
+        <Link to="/changelog" className="hidden rounded-md px-3 py-2 text-slate hover:text-ink sm:block" activeProps={{ className: "text-ink" }}>
+          Changelog
+        </Link>
+        <Link to="/stats" className="hidden rounded-md px-3 py-2 text-slate hover:text-ink sm:block" activeProps={{ className: "text-ink" }}>
+          Stats
         </Link>
         <a href={GITHUB_URL} className="flex items-center gap-2 rounded-md px-3 py-2 text-slate hover:text-ink">
           <GitHubIcon className="size-4" />
@@ -48,8 +65,11 @@ export function SiteFooter({ stats }: { stats?: { totalDownloads: number; countr
             </p>
             {stats && stats.totalDownloads > 0 && (
               <p className="mt-3 text-[#9AA6CC]">
-                Downloaded {stats.totalDownloads.toLocaleString("en-US")} times
-                {stats.countries > 1 ? ` in ${stats.countries} countries` : ""}.
+                <Link to="/stats" className="underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-white/60">
+                  Downloaded {stats.totalDownloads.toLocaleString("en-US")} times
+                  {stats.countries > 1 ? ` in ${stats.countries} countries` : ""}
+                </Link>
+                .
               </p>
             )}
           </div>
@@ -60,7 +80,9 @@ export function SiteFooter({ stats }: { stats?: { totalDownloads: number; countr
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
             <Link to="/privacy" className="hover:text-white">Privacy</Link>
             <Link to="/terms" className="hover:text-white">Terms</Link>
+            <Link to="/changelog" className="hover:text-white">Changelog</Link>
             <Link to="/stats" className="hover:text-white">Download stats</Link>
+            <Link to="/" hash="faq" className="hover:text-white">FAQ</Link>
             <a href={GITHUB_URL} className="hover:text-white">GitHub</a>
             <a href="https://denpo.dev" className="hover:text-white">More apps by Denis</a>
           </nav>

@@ -9,6 +9,8 @@
   --color-night-deep: #0a1430;
   --color-sky: #cfe3f7;
   --color-sun: #f5b83d;
+  /* Single-series chart marks (validated against --color-paper). */
+  --color-dusk: #4a63d0;
   --color-ink: #1b2235;
   --color-paper: #f7f8fb;
   --color-slate: #5b6478;

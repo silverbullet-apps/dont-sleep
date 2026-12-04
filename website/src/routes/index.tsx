@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { HeroScreen } from "~/components/HeroScreen";
 import { MoonIcon, SunIcon } from "~/components/Icons";
@@ -98,6 +98,15 @@ function Home() {
             </div>
             <p className="mt-6 text-sm text-(--fg-muted)">
               Free. Needs macOS 13 or later and runs natively on Apple silicon and Intel.
+              {stats && stats.totalDownloads > 0 && (
+                <>
+                  {" "}
+                  <Link to="/stats" className="underline decoration-current/30 underline-offset-4 hover:decoration-current">
+                    Downloaded {stats.totalDownloads.toLocaleString("en-US")} times in {stats.countries} countries
+                  </Link>
+                  .
+                </>
+              )}
             </p>
           </HeroScreen>
         </section>
@@ -111,6 +120,13 @@ function Home() {
               <p className="mt-6 max-w-[30rem] text-lg leading-relaxed text-slate">
                 Choose Keep Awake For in the menu. When the time is up, DontSleep lets your Mac sleep on its own
                 schedule again, and the countdown next to the icon shows how long is left.
+              </p>
+              <p className="mt-4 text-slate">
+                New in version 1.1.{" "}
+                <Link to="/changelog" className="text-ink underline underline-offset-4">
+                  See what else changed
+                </Link>
+                .
               </p>
             </div>
             <dl className="border-b border-ink/10">

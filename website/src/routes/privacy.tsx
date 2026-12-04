@@ -45,14 +45,16 @@ function Privacy() {
       </p>
       <ul>
         <li>the date and time;</li>
-        <li>the country and city of your connection, as estimated by our host, Cloudflare;</li>
-        <li>your browser’s user agent string and the page you came from;</li>
+        <li>the country of your connection, as estimated by our host, Cloudflare;</li>
+        <li>your platform (for example macOS or Windows), not the full browser details;</li>
+        <li>the website that sent you here, such as a search engine (only its domain);</li>
         <li>a one-way hash of your IP address, used only to count unique downloads. The IP address itself is not stored.</li>
       </ul>
       <p>
         The site sets no cookies and loads no third-party scripts, fonts or trackers. The public{" "}
-        <a href="/stats">download stats</a> page shows totals, countries and dates only. The website is hosted
-        on Cloudflare, which processes requests under its own privacy policy.
+        <a href="/stats">download stats</a> page shows these records only as totals by month, country,
+        platform and referring website, plus the country and time of the latest few downloads. The
+        website is hosted on Cloudflare, which processes requests under its own privacy policy.
       </p>
 
       <h2>Open source</h2>
