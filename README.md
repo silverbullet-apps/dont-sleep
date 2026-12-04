@@ -5,12 +5,15 @@ A simple and lightweight menu bar app for macOS that prevents your Mac from goin
 ## Features
 
 - **Sleep Prevention**: Toggle sleep prevention on/off with a single click
+- **Timer**: Keep Awake For 15 min – 8 hours (or indefinitely); sleep is allowed again automatically, with an optional countdown in the menu bar
 - **Display Sleep Prevention**: Keeps your display from turning off
 - **Visual Status**: Menu bar icon changes to indicate current state
   - 🌙 Moon icon: Sleep prevention is OFF
   - ☀️ Sun icon: Sleep prevention is ON
 - **Settings Window**: Configure app preferences
-  - Launch at startup option
+  - Launch at login (via `SMAppService`)
+  - Keep Mac awake on launch
+  - Show time left in the menu bar
   - App information and description
 - **Lightweight**: Pure menu bar app with no dock icon
 - **Keyboard Shortcuts**: 
