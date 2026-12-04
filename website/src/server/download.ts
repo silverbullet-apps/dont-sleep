@@ -12,7 +12,7 @@ function hashIP(ip: string): string {
 }
 
 /**
- * The site the visitor came from before landing on dontsleep.app. The Referer header of a
+ * The site the visitor came from before landing on dontsleep.denpo.dev. The Referer header of a
  * /download request is our own page, so the link passes the landing page's referrer as ?from=.
  * Only the origin is kept, never the full URL.
  */

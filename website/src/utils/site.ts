@@ -1,4 +1,4 @@
-export const SITE_URL = "https://dontsleep.app";
+export const SITE_URL = "https://dontsleep.denpo.dev";
 export const GITHUB_URL = "https://github.com/silverbullet-apps/dont-sleep";
 
 /** Server route that counts the download and redirects to the DMG. */

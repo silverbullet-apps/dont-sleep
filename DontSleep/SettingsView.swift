@@ -128,7 +128,7 @@ struct SettingsView: View {
 
     private var links: some View {
         HStack(spacing: 20) {
-            Link("dontsleep.app", destination: URL(string: "https://dontsleep.app")!)
+            Link("dontsleep.denpo.dev", destination: URL(string: "https://dontsleep.denpo.dev")!)
             Link("Source code", destination: URL(string: "https://github.com/silverbullet-apps/dont-sleep")!)
             Link("More apps by Denis", destination: URL(string: "https://denpo.dev")!)
         }

@@ -58,7 +58,7 @@ function sourceName(referrer: string): string {
   } catch {
     return "Direct or unknown";
   }
-  if (!host || host === "dontsleep.app" || host === "localhost") return "Direct or unknown";
+  if (!host || host === "dontsleep.denpo.dev" || host === "localhost") return "Direct or unknown";
   return SOURCE_NAMES.find(([pattern]) => pattern.test(host))?.[1] ?? host;
 }
 

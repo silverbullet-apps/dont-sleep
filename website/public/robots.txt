@@ -41,4 +41,4 @@ User-agent: Googlebot
 Allow: /
 
 # Sitemap location (update when you create one)
-# Sitemap: https://dontsleep.app/sitemap.xml
+# Sitemap: https://dontsleep.denpo.dev/sitemap.xml

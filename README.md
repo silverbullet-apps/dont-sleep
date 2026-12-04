@@ -3,7 +3,7 @@
 A small macOS menu bar app that keeps your Mac awake: indefinitely, or for a set time.
 Free, open source, and fully offline.
 
-**[Download from dontsleep.app](https://dontsleep.app)** · [All releases](https://github.com/silverbullet-apps/dont-sleep/releases) · [Changelog](CHANGELOG.md)
+**[Download from dontsleep.denpo.dev](https://dontsleep.denpo.dev)** · [All releases](https://github.com/silverbullet-apps/dont-sleep/releases) · [Changelog](CHANGELOG.md)
 
 ## What it does
 
@@ -52,7 +52,7 @@ macOS 13 Ventura or later, on Apple silicon or Intel.
 
 ## Privacy
 
-The app makes no network requests and collects nothing. The website counts downloads without cookies; see [dontsleep.app/privacy](https://dontsleep.app/privacy). Download totals are public at [dontsleep.app/stats](https://dontsleep.app/stats).
+The app makes no network requests and collects nothing. The website counts downloads without cookies; see [dontsleep.denpo.dev/privacy](https://dontsleep.denpo.dev/privacy). Download totals are public at [dontsleep.denpo.dev/stats](https://dontsleep.denpo.dev/stats).
 
 ## Building from source
 
@@ -75,7 +75,7 @@ xcodebuild -project DontSleep.xcodeproj -scheme DontSleep -configuration Debug \
 | `DontSleep/SettingsView.swift` | Settings (SwiftUI) |
 | `DontSleep/Battery.swift` | Battery level and the low battery stop |
 | `DontSleep/Automation.swift` | `dontsleep://` links and Shortcuts actions |
-| `website/` | dontsleep.app (TanStack Start on Cloudflare Workers) |
+| `website/` | dontsleep.denpo.dev (TanStack Start on Cloudflare Workers) |
 | `scripts/release.sh` | Signed, notarized release build |
 
 ## Releasing
@@ -83,7 +83,7 @@ xcodebuild -project DontSleep.xcodeproj -scheme DontSleep -configuration Debug \
 1. Set `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in the Xcode project and date the release in `CHANGELOG.md`.
 2. Once per machine, save notarization credentials: `xcrun notarytool store-credentials dontsleep-notary`.
 3. Run `scripts/release.sh`. It archives, signs with Developer ID, notarizes and staples the app and the disk image, and writes `build/release/<version>/DontSleep-Installer.dmg`.
-4. Publish it: `gh release create <version> build/release/<version>/DontSleep-Installer.dmg`. Keep the asset name: dontsleep.app/download points to `DontSleep-Installer.dmg` on the latest release.
+4. Publish it: `gh release create <version> build/release/<version>/DontSleep-Installer.dmg`. Keep the asset name: dontsleep.denpo.dev/download points to `DontSleep-Installer.dmg` on the latest release.
 5. Deploy the website (`cd website && npm run deploy`), which also publishes the changelog.
 
 ## License
