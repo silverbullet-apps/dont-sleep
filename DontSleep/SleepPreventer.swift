@@ -9,15 +9,24 @@ import Combine
 import Foundation
 import IOKit.pwr_mgt
 
-/// Holds the IOKit power assertions that keep the Mac and its display awake,
+/// Holds the IOKit power assertions that keep the Mac (and optionally its display) awake,
 /// either indefinitely or until a timer runs out.
 @MainActor
 final class SleepPreventer: ObservableObject {
+    /// One instance for the menu, the URL scheme and Shortcuts actions.
+    static let shared = SleepPreventer()
+
+    enum StopReason: Equatable {
+        case lowBattery(threshold: Int)
+    }
+
     @Published private(set) var isPreventingSleep = false
     /// When the current session ends on its own; `nil` while off or running indefinitely.
     @Published private(set) var endDate: Date?
     /// The duration the current timed session was started with; `nil` while off or indefinite.
     @Published private(set) var sessionDuration: TimeInterval?
+    /// Why the last session ended, if DontSleep ended it rather than the user or the timer.
+    @Published private(set) var lastStopReason: StopReason?
 
     /// 0 is `kIOPMNullAssertionID`: no assertion held.
     private var systemAssertionID: IOPMAssertionID = 0
@@ -33,17 +42,19 @@ final class SleepPreventer: ObservableObject {
     /// Keeps the Mac awake, for `duration` seconds or indefinitely when `nil`.
     /// While already active this restarts the session with the new duration.
     func preventSleep(for duration: TimeInterval? = nil) {
-        guard isPreventingSleep || acquireAssertions() else { return }
+        guard isPreventingSleep || acquireAssertions(keepDisplayAwake: Preferences.keepDisplayAwake) else { return }
         endDate = duration.map { Date().addingTimeInterval($0) }
         sessionDuration = duration
+        lastStopReason = nil
         isPreventingSleep = true
         updateTicker()
     }
 
-    func allowSleep() {
+    func allowSleep(reason: StopReason? = nil) {
         releaseAssertions()
         endDate = nil
         sessionDuration = nil
+        lastStopReason = reason
         isPreventingSleep = false
         updateTicker()
     }
@@ -53,6 +64,17 @@ final class SleepPreventer: ObservableObject {
             allowSleep()
         } else {
             preventSleep()
+        }
+    }
+
+    /// Applies the "keep the display on" setting to a running session.
+    func setKeepsDisplayAwake(_ keepDisplayAwake: Bool) {
+        guard isPreventingSleep else { return }
+        if keepDisplayAwake, displayAssertionID == 0 {
+            displayAssertionID = createAssertion(kIOPMAssertionTypePreventUserIdleDisplaySleep) ?? 0
+        } else if !keepDisplayAwake, displayAssertionID != 0 {
+            IOPMAssertionRelease(displayAssertionID)
+            displayAssertionID = 0
         }
     }
 
@@ -83,32 +105,32 @@ final class SleepPreventer: ObservableObject {
 
     // MARK: - Power assertions
 
-    private func acquireAssertions() -> Bool {
-        var systemID: IOPMAssertionID = 0
-        var displayID: IOPMAssertionID = 0
-        let systemResult = IOPMAssertionCreateWithName(
-            kIOPMAssertionTypePreventUserIdleSystemSleep as CFString,
+    private func createAssertion(_ type: String) -> IOPMAssertionID? {
+        var id: IOPMAssertionID = 0
+        let result = IOPMAssertionCreateWithName(
+            type as CFString,
             IOPMAssertionLevel(kIOPMAssertionLevelOn),
             Self.assertionReason,
-            &systemID
+            &id
         )
-        let displayResult = IOPMAssertionCreateWithName(
-            kIOPMAssertionTypePreventUserIdleDisplaySleep as CFString,
-            IOPMAssertionLevel(kIOPMAssertionLevelOn),
-            Self.assertionReason,
-            &displayID
-        )
-
-        guard systemResult == kIOReturnSuccess, displayResult == kIOReturnSuccess else {
-            // Don't leak the one that did succeed.
-            if systemResult == kIOReturnSuccess { IOPMAssertionRelease(systemID) }
-            if displayResult == kIOReturnSuccess { IOPMAssertionRelease(displayID) }
-            NSLog("DontSleep: failed to create power assertions (system: %d, display: %d)", systemResult, displayResult)
-            return false
+        guard result == kIOReturnSuccess else {
+            NSLog("DontSleep: failed to create %@ assertion (%d)", type, result)
+            return nil
         }
+        return id
+    }
 
+    private func acquireAssertions(keepDisplayAwake: Bool) -> Bool {
+        guard let systemID = createAssertion(kIOPMAssertionTypePreventUserIdleSystemSleep) else { return false }
+        if keepDisplayAwake {
+            guard let displayID = createAssertion(kIOPMAssertionTypePreventUserIdleDisplaySleep) else {
+                // Don't leak the one that did succeed.
+                IOPMAssertionRelease(systemID)
+                return false
+            }
+            displayAssertionID = displayID
+        }
         systemAssertionID = systemID
-        displayAssertionID = displayID
         return true
     }
 
