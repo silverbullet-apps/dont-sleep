@@ -35,8 +35,18 @@ const FAQ: { question: string; answer: ReactNode }[] = [
     question: "Does it keep the display on too?",
     answer: (
       <p>
-        Yes. While DontSleep is on, neither your Mac nor its display sleeps from inactivity. Closing the lid
-        or choosing Sleep from the Apple menu still puts it to sleep.
+        Yes, by default. To let the screen sleep while your Mac keeps working, turn off Keep the display on in
+        Settings. Closing the lid or choosing Sleep from the Apple menu still puts the Mac to sleep.
+      </p>
+    ),
+  },
+  {
+    question: "Can I turn it on with a keyboard shortcut?",
+    answer: (
+      <p>
+        Yes, through the Shortcuts app. Make a shortcut with DontSleep’s Turn DontSleep On or Off action, then
+        choose Add Keyboard Shortcut in its details. Scripts can open <code>dontsleep://on?minutes=30</code>,{" "}
+        <code>dontsleep://on</code> or <code>dontsleep://off</code> instead.
       </p>
     ),
   },
@@ -151,21 +161,25 @@ function Home() {
             <Detail title="Sun or moon">
               The menu bar icon shows the state at a glance: <SunIcon className="inline size-4 -translate-y-px text-[#C88A12]" />{" "}
               means awake, <MoonIcon className="inline size-4 -translate-y-px text-night" /> means your Mac sleeps as usual.
+              Turn on one-click mode to switch it without opening the menu.
             </Detail>
-            <Detail title="Screen stays on">
-              Both the Mac and its display stay awake, so slides, dashboards and video calls don’t dim.
+            <Detail title="Screen on or off">
+              Keep the display awake for slides and video calls, or let it sleep while a download or a build keeps
+              running.
+            </Detail>
+            <Detail title="Stops on low battery">
+              On battery, DontSleep can turn itself off below 10, 20, 30 or 50 percent, so a forgotten session never
+              drains your Mac.
+            </Detail>
+            <Detail title="Shortcuts and scripts">
+              Use DontSleep’s actions in the Shortcuts app to give it a keyboard shortcut, or open a{" "}
+              <code>dontsleep://</code> link from a script.
             </Detail>
             <Detail title="Launch at login">
               Start DontSleep with your Mac and, if you like, have it keep the Mac awake straight away.
             </Detail>
-            <Detail title="Signed and notarized">
-              Signed with an Apple Developer ID and notarized by Apple, so it opens without warnings.
-            </Detail>
             <Detail title="Nothing leaves your Mac">
               No account, no analytics, no network access. Settings are stored locally.
-            </Detail>
-            <Detail title="Open on GitHub">
-              Every line of code is public. Read it, build it yourself or report an issue.
             </Detail>
           </div>
         </section>

@@ -35,6 +35,16 @@
   details summary::-webkit-details-marker {
     display: none;
   }
+
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--color-ink);
+    background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+    border-radius: 4px;
+    padding: 0.1em 0.3em;
+    overflow-wrap: anywhere;
+  }
 }
 
 @layer components {
